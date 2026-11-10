@@ -1,0 +1,15 @@
+TITLE: Synthetic observed interaction; estimation not yet validated;
+DATA: FILE = synthetic.dat;
+VARIABLE: NAMES = x w y; USEVARIABLES = x w y xw;
+DEFINE: xw = x*w;
+ANALYSIS: ESTIMATOR = MLR;
+MODEL:
+  y ON x (bx);
+  y ON w (bw);
+  y ON xw (bint);
+MODEL CONSTRAINT:
+  NEW(slo slow shigh);
+  slo = bx;
+  slow = bx - bint;
+  shigh = bx + bint;
+OUTPUT: CINTERVAL STANDARDIZED;

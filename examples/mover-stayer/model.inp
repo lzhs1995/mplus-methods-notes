@@ -1,0 +1,57 @@
+TITLE: Synthetic mover-stayer LTA; estimation not yet validated;
+DATA: FILE = synthetic.dat;
+VARIABLE:
+  NAMES = u11-u14 u21-u24 u31-u34;
+  CATEGORICAL = u11-u14 u21-u24 u31-u34;
+  CLASSES = ms(2) c1(2) c2(2) c3(2);
+ANALYSIS:
+  TYPE = MIXTURE;
+  PARAMETERIZATION = PROBABILITY;
+  STARTS = 300 60;
+  STSEED = 739;
+MODEL:
+  %OVERALL%
+    c1 ON ms;
+MODEL ms:
+  %ms#1% ! Movers: estimated transitions
+    c2 ON c1;
+    c3 ON c2;
+  %ms#2% ! Stayers: exact identity transition matrix
+    c2#1 ON c1#1@1;
+    c2#1 ON c1#2@0;
+    c3#1 ON c2#1@1;
+    c3#1 ON c2#2@0;
+MODEL c1:
+  %c1#1%
+    [u11$1] (q11);
+    [u12$1] (q12);
+    [u13$1] (q13);
+    [u14$1] (q14);
+  %c1#2%
+    [u11$1] (q21);
+    [u12$1] (q22);
+    [u13$1] (q23);
+    [u14$1] (q24);
+MODEL c2:
+  %c2#1%
+    [u21$1] (q11);
+    [u22$1] (q12);
+    [u23$1] (q13);
+    [u24$1] (q14);
+  %c2#2%
+    [u21$1] (q21);
+    [u22$1] (q22);
+    [u23$1] (q23);
+    [u24$1] (q24);
+MODEL c3:
+  %c3#1%
+    [u31$1] (q11);
+    [u32$1] (q12);
+    [u33$1] (q13);
+    [u34$1] (q14);
+  %c3#2%
+    [u31$1] (q21);
+    [u32$1] (q22);
+    [u33$1] (q23);
+    [u34$1] (q24);
+OUTPUT: TECH1 TECH8 TECH15;

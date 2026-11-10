@@ -1,0 +1,39 @@
+TITLE: Synthetic known-group LTA; estimation not yet validated;
+DATA: FILE = synthetic.dat;
+VARIABLE:
+  NAMES = u11-u14 u21-u24 group;
+  CATEGORICAL = u11-u14 u21-u24;
+  CLASSES = cg(2) c1(2) c2(2);
+  KNOWNCLASS = cg(group=0 group=1);
+ANALYSIS: TYPE = MIXTURE; STARTS = 200 40; STSEED = 733;
+MODEL:
+  %OVERALL%
+    c1 c2 ON cg;
+MODEL cg:
+  %cg#1%
+    c2 ON c1;
+  %cg#2%
+    c2 ON c1;
+MODEL c1:
+  %c1#1%
+    [u11$1] (q11);
+    [u12$1] (q12);
+    [u13$1] (q13);
+    [u14$1] (q14);
+  %c1#2%
+    [u11$1] (q21);
+    [u12$1] (q22);
+    [u13$1] (q23);
+    [u14$1] (q24);
+MODEL c2:
+  %c2#1%
+    [u21$1] (q11);
+    [u22$1] (q12);
+    [u23$1] (q13);
+    [u24$1] (q14);
+  %c2#2%
+    [u21$1] (q21);
+    [u22$1] (q22);
+    [u23$1] (q23);
+    [u24$1] (q24);
+OUTPUT: TECH1 TECH8 TECH15;

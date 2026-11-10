@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+examples/**/synthetic.dat
+examples/synthetic-manifest.json
+*.out
+*.gh5
+*.log
+.DS_Store

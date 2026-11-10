@@ -1,0 +1,13 @@
+TITLE: Synthetic linear mediation; estimation not yet validated;
+DATA: FILE = synthetic.dat;
+VARIABLE: NAMES = x m y;
+ANALYSIS: ESTIMATOR = ML; BOOTSTRAP = 1000;
+MODEL:
+  m ON x (a);
+  y ON m (b);
+  y ON x (direct);
+MODEL CONSTRAINT:
+  NEW(indirect total);
+  indirect = a*b;
+  total = direct + a*b;
+OUTPUT: CINTERVAL(BOOTSTRAP) STANDARDIZED;
