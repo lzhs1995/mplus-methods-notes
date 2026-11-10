@@ -55,7 +55,7 @@ def generate(output, rows=1200):
                                    for v in row) for row in values) + "\n"
         path = output / topic / "synthetic.dat"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="ascii")
+        path.write_bytes(text.encode("ascii"))
         manifest["files"][topic] = {"columns": len(values[0]), "rows": len(values),
                                     "sha256": hashlib.sha256(text.encode("ascii")).hexdigest()}
     (output / "synthetic-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
