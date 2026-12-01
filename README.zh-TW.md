@@ -14,7 +14,7 @@
 | Mover–Stayer LTA | [穩定與變動群體](notes/mover-stayer.md) | [三期、兩狀態](examples/mover-stayer/model.inp) |
 | 多群組 LTA | [群組比較](notes/multiple-group.md) | [已知群組的轉換差異](examples/multiple-group/model.inp) |
 
-[跟著五個採用合成資料的 Mplus 範例](https://www.youtube.com/watch?v=r0wtwrbc3PQ)，從讀取間接效果與交互作用係數，到比較潛在類別間的轉換機率。
+[跟著五個採用合成資料的 Mplus 範例](https://www.youtube.com/watch?v=r0wtwrbc3PQ)，從讀取間接效果與交互作用係數，到讀取兩個已知群組的轉換機率。
 
 ## 使用方式
 

@@ -14,7 +14,7 @@ This is a curated learning resource, not an empirical replication package. All e
 | Mover–stayer LTA | [Stable and changing subpopulations](notes/mover-stayer.md) | [Three waves, two states](examples/mover-stayer/model.inp) |
 | Multiple-group LTA | [Group comparisons](notes/multiple-group.md) | [Known groups with distinct transitions](examples/multiple-group/model.inp) |
 
-[Follow five Mplus examples using synthetic data](https://www.youtube.com/watch?v=r0wtwrbc3PQ), from reading an indirect effect and an interaction coefficient to comparing transition probabilities across latent classes.
+[Follow five Mplus examples using synthetic data](https://www.youtube.com/watch?v=r0wtwrbc3PQ), from reading an indirect effect and an interaction coefficient to reading transition probabilities for two known groups.
 
 ## Run the examples
 
