@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="672" viewBox="0 0 1200 672" role="img" aria-labelledby="title desc">
+  <title id="title">Mplus Methods Notes · five synthetic examples</title>
+  <desc id="desc">The first row shows mediation with a direct effect, moderation using a product term, and two-wave latent transitions. Below, a three-wave mover–stayer model distinguishes estimated transitions from fixed identity transitions. A multiple-group example estimates a transition matrix for each known group.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="m0 0 8 4-8 4z" fill="#285875"/></marker>
+    <g id="two-wave" fill="#fff" stroke="#285875" stroke-width="2.2">
+      <g marker-end="url(#arrow)" fill="none">
+        <path d="M14 12H100"/><path d="M14 48H100"/>
+        <path d="m15 14 85 32"/><path d="m15 46 85-32"/>
+      </g>
+      <circle cx="7" cy="12" r="6"/><circle cx="7" cy="48" r="6"/><circle cx="109" cy="12" r="6"/><circle cx="109" cy="48" r="6"/>
+    </g>
+    <g id="matrix" stroke="#4f7687" fill="#e8f2f1" stroke-width="1.7">
+      <rect width="56" height="44"/><path d="M28 0v44M0 22h56"/>
+    </g>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #21324c; }
+    .head { font-size: 26px; font-weight: 700; }
+    .small { font-size: 20px; fill: #374e65; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .path { font-size: 17px; fill: #294f62; }
+    .edge { fill: none; stroke: #285875; stroke-width: 2.4; marker-end: url(#arrow); }
+  </style>
+  <rect width="1200" height="672" fill="#f5f8f8"/>
+  <rect x="1" y="1" width="1198" height="670" fill="none" stroke="#a4b7c2" stroke-width="2"/>
+  <text x="35" y="64" font-size="43" font-weight="750">Mplus Methods Notes</text>
+  <text x="1165" y="56" text-anchor="end" class="small" lang="zh-CN">示意图 · 固定种子合成数据</text>
+  <g fill="#ffffff" stroke="#a7bbc2" stroke-width="1.5">
+    <rect x="33" y="92" width="368" height="243" rx="7"/><rect x="416" y="92" width="368" height="243" rx="7"/>
+    <rect x="799" y="92" width="368" height="243" rx="7"/><rect x="33" y="351" width="559" height="286" rx="7"/>
+    <rect x="608" y="351" width="559" height="286" rx="7"/>
+  </g>
+  <g class="head"><text x="55" y="135">Mediation</text><text x="438" y="135">Moderation</text><text x="821" y="135">Latent transitions</text></g>
+  <g class="mono" font-size="29" font-weight="650">
+    <text x="98" y="246">x</text><text x="204" y="189">m</text><text x="308" y="246">y</text>
+  </g>
+  <path class="edge" d="m125 227 71-39"/><path class="edge" d="m230 188 71 39"/><path class="edge" d="M125 238h173"/>
+  <g class="mono" font-size="24">
+    <text x="466" y="185">x</text><text x="466" y="219">w</text><text x="466" y="253">x × w</text><text x="703" y="222">y</text>
+  </g>
+  <path class="edge" d="m503 177 187 33"/><path class="edge" d="M503 212h187"/><path class="edge" d="m553 244 137-28"/>
+  <g class="mono small" text-anchor="middle"><text x="920" y="183">c1</text><text x="1052" y="183">c2</text></g>
+  <use href="#two-wave" transform="translate(910 193) scale(1.3)"/>
+  <g class="mono path">
+    <text x="55" y="306">examples/mediation/model.inp</text>
+    <text x="438" y="306">examples/moderation/model.inp</text>
+    <text x="821" y="306">examples/lta/model.inp</text>
+  </g>
+  <g class="head"><text x="55" y="397">Mover–stayer LTA</text><text x="630" y="397">Multiple-group LTA</text></g>
+  <g class="mono small" text-anchor="middle">
+    <text x="252" y="438">c1</text><text x="356" y="438">c2</text><text x="460" y="438">c3</text>
+  </g>
+  <text x="56" y="481" class="small">Movers</text><text x="56" y="553" class="small">Stayers</text>
+  <g stroke="#285875" stroke-width="2" fill="none">
+    <path d="M252 458h208m-208 29h208m-208-29 104 29 104-29m-208 29 104-29 104 29M252 531h208m-208 28h208"/>
+  </g>
+  <g fill="#fff" stroke="#285875" stroke-width="2">
+    <circle cx="252" cy="458" r="5"/><circle cx="252" cy="487" r="5"/><circle cx="356" cy="458" r="5"/><circle cx="356" cy="487" r="5"/><circle cx="460" cy="458" r="5"/><circle cx="460" cy="487" r="5"/>
+    <circle cx="252" cy="531" r="5"/><circle cx="252" cy="559" r="5"/><circle cx="356" cy="531" r="5"/><circle cx="356" cy="559" r="5"/><circle cx="460" cy="531" r="5"/><circle cx="460" cy="559" r="5"/>
+  </g>
+  <text x="630" y="441" class="small mono">KNOWNCLASS</text>
+  <text x="630" y="487" class="small mono">group = 0</text><text x="630" y="551" class="small mono">group = 1</text>
+  <use href="#matrix" x="784" y="459"/><use href="#matrix" x="784" y="523"/>
+  <g class="small"><text x="866" y="487">Transition matrix</text><text x="866" y="551">Transition matrix</text></g>
+  <g class="mono path"><text x="55" y="610">examples/mover-stayer/model.inp</text><text x="630" y="610">examples/multiple-group/model.inp</text></g>
+</svg>
