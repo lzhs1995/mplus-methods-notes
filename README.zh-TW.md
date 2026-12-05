@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- asset:pending assets/logo.svg assets/hero.svg -->
+<img src="assets/logo.svg" alt="Mplus Methods Notes 標誌：中介模型的三個節點" width="80">
 
 # Mplus 方法筆記
 
@@ -12,6 +12,8 @@
 [English](README.md) · 繁體中文
 
 [觀看示範](#demo) · [使用方式](#usage) · [這不是什麼](#boundaries) · [自我檢查](#check)
+
+<img src="assets/hero.svg" alt="示意圖：中介、調節、潛在轉換、mover–stayer LTA 與多組 LTA 五個範例，各標出其 model.inp 路徑" width="900">
 
 </div>
 

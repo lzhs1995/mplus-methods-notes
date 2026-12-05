@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- asset:pending assets/logo.svg assets/hero.svg -->
+<img src="assets/logo.svg" alt="Mplus Methods Notes logo: the three nodes of a mediation model" width="80">
 
 # Mplus Methods Notes · Mplus 方法筆記
 
@@ -12,6 +12,8 @@
 English · [繁體中文](README.zh-TW.md)
 
 [Watch the demo](#demo) · [Run the examples](#run-the-examples) · [What this is not](#boundaries) · [Check](#check)
+
+<img src="assets/hero.svg" alt="Diagram of the five examples: mediation, moderation, latent transitions, mover–stayer LTA and multiple-group LTA, each labelled with its model.inp path" width="900">
 
 </div>
 
