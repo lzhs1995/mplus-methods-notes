@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="880" fill="#ffffff"/>
+<text x="30" y="36" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827" text-anchor="start">mplus-methods-notes · architecture (main 3cb32e3)</text>
+<text x="30" y="58" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#4b5563" text-anchor="start">The Python scripts need only the standard library. Estimation needs your own licensed Mplus; its outputs stay on your machine.</text>
+<rect x="40" y="78" width="1320" height="56" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="54" y="104" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">You (reader or researcher)</text>
+<text x="54" y="126" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">run the two Python scripts, then open an example's model.inp in your licensed Mplus</text>
+<rect x="30" y="160" width="900" height="650" rx="12" fill="#fafafa" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="46" y="184" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#4b5563" text-anchor="start">This repository</text>
+<rect x="50" y="200" width="390" height="118" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="70" cy="221" r="12" fill="#15803d"/>
+<text x="70" y="225.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="90" y="226" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Synthetic data generator</text>
+<text x="64" y="248" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">scripts/generate_synthetic.py</text>
+<text x="64" y="267" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">seed 20261110 plus one offset per topic</text>
+<text x="64" y="286" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">1,200 rows for each of the five examples</text>
+<text x="64" y="305" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">random numbers only, no research files</text>
+<rect x="520" y="200" width="390" height="118" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="540" cy="221" r="12" fill="#15803d"/>
+<text x="540" y="225.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="560" y="226" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Offline check</text>
+<text x="534" y="248" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">scripts/validate_examples.py</text>
+<text x="534" y="267" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">generates twice in temporary folders</text>
+<text x="534" y="286" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">rows, columns, finite values, 0/1 coding</text>
+<text x="534" y="305" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">local links; prints mplus_estimation NOT_RUN</text>
+<rect x="50" y="370" width="390" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="70" cy="391" r="12" fill="#6d28d9"/>
+<text x="70" y="395.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="90" y="396" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Generated data</text>
+<text x="64" y="418" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">examples/&lt;topic&gt;/synthetic.dat</text>
+<text x="64" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">and examples/synthetic-manifest.json;</text>
+<text x="64" y="456" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">git-ignored, created on your machine</text>
+<rect x="520" y="370" width="390" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="540" cy="391" r="12" fill="#6d28d9"/>
+<text x="540" y="395.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="560" y="396" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Five Mplus inputs</text>
+<text x="534" y="418" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">examples/&lt;topic&gt;/model.inp</text>
+<text x="534" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">mediation, moderation, lta, mover-stayer,</text>
+<text x="534" y="456" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">multiple-group; DATA: FILE = synthetic.dat</text>
+<rect x="50" y="560" width="390" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="70" cy="581" r="12" fill="#6d28d9"/>
+<text x="70" y="585.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="90" y="586" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Teaching notes</text>
+<text x="64" y="608" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">notes/&lt;topic&gt;.md</text>
+<text x="64" y="627" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">which output line answers the question,</text>
+<text x="64" y="646" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">with links to the official chapters</text>
+<rect x="520" y="560" width="390" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="540" cy="581" r="12" fill="#6d28d9"/>
+<text x="540" y="585.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="560" y="586" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Records</text>
+<text x="534" y="608" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">VALIDATION.md · PROVENANCE.md</text>
+<text x="534" y="627" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">what has and has not been checked,</text>
+<text x="534" y="646" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">sources and licensing status</text>
+<text x="50" y="790" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#4b5563" text-anchor="start">The five earlier research repositories are kept private; none of their files is copied here.</text>
+<rect x="960" y="160" width="410" height="650" rx="12" fill="#fffaf5" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="976" y="184" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="start">Outside the repository</text>
+<rect x="980" y="370" width="370" height="100" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="1000" cy="391" r="12" fill="#c2410c"/>
+<text x="1000" y="395.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="1020" y="396" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Mplus (your licensed copy)</text>
+<text x="994" y="418" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">mplus model.inp</text>
+<text x="994" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">run inside one example folder;</text>
+<text x="994" y="456" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">the LTA examples need mixture features</text>
+<rect x="980" y="560" width="370" height="100" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="1000" cy="581" r="12" fill="#6d28d9"/>
+<text x="1000" y="585.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="1020" y="586" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Mplus output</text>
+<text x="994" y="608" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">model.out</text>
+<text x="994" y="627" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">*.out, *.gh5 and *.log are git-ignored;</text>
+<text x="994" y="646" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">read warnings and termination first</text>
+<rect x="980" y="700" width="370" height="81" rx="8" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<circle cx="1000" cy="721" r="12" fill="#0e7490"/>
+<text x="1000" y="725.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="1020" y="726" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Mplus User's Guide</text>
+<text x="994" y="748" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">statmodel.com, chapters 3 and 8</text>
+<path d="M 245 134 L 245 200" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="255" y="172" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">runs</text>
+<path d="M 715 134 L 715 200" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="725" y="172" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">runs</text>
+<path d="M 1165 134 L 1165 370" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1175" y="260" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">runs</text>
+<path d="M 520 259 L 440 259" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="480" y="250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">calls</text>
+<text x="480" y="277" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">generate()</text>
+<path d="M 245 318 L 245 370" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="255" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">writes</text>
+<path d="M 715 318 L 715 370" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="725" y="350" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">checks each input</text>
+<rect x="924" y="404" width="42" height="16" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<path d="M 980 420 L 910 420" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="945" y="416" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">reads</text>
+<path d="M 1050 470 L 1050 510 L 245 510 L 245 470" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="600" y="527" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">reads synthetic.dat</text>
+<path d="M 1165 470 L 1165 560" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1175" y="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start">writes</text>
+<path d="M 245 660 L 245 740 L 980 740" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="600" y="732" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">links to</text>
+<rect x="40" y="840" width="22" height="16" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="70" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Python scripts</text>
+<rect x="175.5625" y="840" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="205.5625" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Files</text>
+<rect x="254.296875" y="840" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="284.296875" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">External program</text>
+<rect x="406.46875" y="840" width="22" height="16" rx="3" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<text x="436.46875" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">External documentation</text>
+<rect x="596.96875" y="840" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="626.96875" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">People</text>
+<path d="M 689.421875 848 L 725.421875 848" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="733.421875" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">runs / writes</text>
+<path d="M 824.921875 848 L 860.921875 848" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="868.921875" y="853" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">reads</text>
+</svg>

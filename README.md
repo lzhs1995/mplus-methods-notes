@@ -11,7 +11,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Run the examples](#run-the-examples) · [What this is not](#boundaries) · [Check](#check)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Run the examples](#run-the-examples) · [What this is not](#boundaries) · [Check](#check) · [Related projects](#related-projects)
 
 <img src="assets/hero.svg" alt="Diagram of the five examples: mediation, moderation, latent transitions, mover–stayer LTA and multiple-group LTA, each labelled with its model.inp path" width="900">
 
@@ -35,6 +35,30 @@ This is a curated learning resource, not an empirical replication package. All e
 | Multiple-group LTA | [Group comparisons](notes/multiple-group.md) | [Known groups with distinct transitions](examples/multiple-group/model.inp) |
 
 [Follow five Mplus examples using synthetic data](https://www.youtube.com/watch?v=r0wtwrbc3PQ), from reading an indirect effect and an interaction coefficient to reading transition probabilities for two known groups.
+
+## Features
+
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="Figure 1: six numbered terminal frames. 1 generate_synthetic.py writes 1,200 rows for each example and the Python check passes; 2 INDIRECT 0.257 in mediation.out; 3 XW 0.407 in moderation.out; 4 the LTA transition table, row 1 column 2 is 0.262; 5 the movers' transition 0.432; 6 the same transition in group 0 (0.232) and group 1 (0.455)"></p>
+<p align="center">Figure 1. The five examples and the output line each one asks you to read (frames of the <a href="https://www.youtube.com/watch?v=r0wtwrbc3PQ">demo video</a>)</p>
+
+The frames are only cropped, scaled and marked. Panel 1 shows the Python generator and check. Panels 2–6 show lines taken from the Mplus 9 output of one batch run on Windows on 2026-12-01, using data from `scripts/generate_synthetic.py`. The data are synthetic and each value comes from that single run; the outputs are not in this repository. The video used commit `ca2958e`; `examples/`, `notes/` and `scripts/` are unchanged on `main`, and the batch inputs differ from `examples/*/model.inp` only in the `DATA: FILE` name.
+
+1. **Generate the data.** `scripts/generate_synthetic.py` writes 1,200 rows for each example from seed 20261110 plus one offset per topic. `scripts/validate_examples.py` generates the files twice, checks that they match and prints `PASS`.
+2. **Mediation.** The input defines `indirect = a*b`. Read the `INDIRECT` row under New/Additional Parameters; this run estimated 0.257.
+3. **Moderation.** The input defines the product term `xw = x*w`. Read the `XW` row under `Y ON`; this run estimated 0.407.
+4. **Latent transition analysis.** In the transition table, rows are wave-1 classes and columns are wave-2 classes. Row 1, column 2 is the probability of moving from class 1 to class 2; this run estimated 0.262.
+5. **Mover–stayer LTA.** The input fixes the stayers' transitions (`ms#2`) so they keep their class. For movers (`MS = 1`) in class 1 at the first wave, this run estimated 0.432 for moving to class 2.
+6. **Multiple-group LTA.** `KNOWNCLASS` sets the two observed groups. The same transition was 0.232 in group 0 and 0.455 in group 1. A difference between groups still needs a formal test.
+
+## Architecture
+
+<p align="center"><a href="assets/architecture.svg"><img src="assets/architecture.png" width="100%" alt="Figure 2: inside the repository, 1 generate_synthetic.py writes 3 synthetic.dat; 2 validate_examples.py calls the generator and checks 4 the five model.inp files; 5 notes and 6 VALIDATION.md and PROVENANCE.md. Outside the repository, 7 your licensed Mplus reads model.inp and synthetic.dat and writes 8 model.out; the notes link to 9 the Mplus User's Guide"></a></p>
+<p align="center">Figure 2. What runs inside and outside the repository (main 3cb32e3)</p>
+
+Solid arrows run a program or write a file; dashed arrows read. The numbers match the boxes.
+
+- **Inside the repository (1–6).** The generator uses random numbers only and writes each example's `synthetic.dat` and `examples/synthetic-manifest.json` (1, 3). Git ignores both. The offline check calls the generator twice in temporary folders, checks rows, columns, finite values and 0/1 coding, confirms that each `model.inp` reads `synthetic.dat`, and checks local Markdown links (2, 4). It reports `"mplus_estimation": "NOT_RUN"`. The notes explain which output line answers each question (5); `VALIDATION.md` and `PROVENANCE.md` record what has been checked and where the material came from (6).
+- **Outside the repository (7–9).** Run `mplus model.inp` in an example folder with your own licensed copy; the LTA examples need mixture features (7). Mplus writes `model.out` next to the input, and Git ignores `*.out`, `*.gh5` and `*.log` (8). The notes link to the relevant chapters of the Mplus User's Guide (9).
 
 ## Run the examples
 
@@ -70,7 +94,7 @@ For the demo video on 2026-12-01, the five examples were run once as a batch in 
 
 ## Check
 
-`scripts/validate_examples.py` prints a JSON summary. On 2026-12-05 it reported:
+`scripts/validate_examples.py` prints a JSON summary. On 2026-12-09, after the figures were added, it reported:
 
 ```json
 {
@@ -78,7 +102,7 @@ For the demo video on 2026-12-01, the five examples were run once as a batch in 
   "synthetic_examples": 5,
   "rows_each": 1200,
   "deterministic": true,
-  "local_links_checked": 33,
+  "local_links_checked": 35,
   "mplus_estimation": "NOT_RUN"
 }
 ```
@@ -94,6 +118,21 @@ The older `Mediation`, `Moderation`, `LTA-report`, `Mover-stayer-LTA`, and `Mult
 Use the official [Mplus User's Guide](https://www.statmodel.com/ugexcerpts.shtml) for command semantics and supported model specifications. The guides below link to the relevant official chapters. Mplus is a separate commercial product; this repository is not affiliated with its authors.
 
 ## Related projects
+
+This repository is not a GitHub fork and contains no third-party code. No other GitHub project supplies code, data or a design used here. The examples depend on Mplus, which is not on GitHub, and on its documentation.
+
+<p align="center"><a href="assets/related-projects.svg"><img src="assets/related-projects.png" width="100%" alt="Figure 3: mplus-methods-notes needs Mplus to estimate the examples, uses the Mplus User's Guide as the reference for commands, and reorganizes the topics of five earlier private repositories by the same author without copying files; three other research tools by the same author share no code"></a></p>
+<p align="center">Figure 3. Mplus, its documentation and the author's other projects (checked 2026-12-09)</p>
+
+| Project | Relationship | Shared ground | Differences |
+| --- | --- | --- | --- |
+| Mplus (Muthén & Muthén) | Required program, separately licensed; not bundled and not affiliated | The five `model.inp` files are Mplus input; the estimates in Figure 1 come from Mplus 9 | This repository ships no Mplus program and no output files. The Python check never starts Mplus |
+| [Mplus User's Guide](https://www.statmodel.com/ugexcerpts.shtml) | Reference for command semantics | The notes link to chapters 3 and 8, including examples 8.13–8.15 | Its example files are not redistributed; the examples here use invented variables and parameters |
+| Five earlier repositories (private) | The same author's earlier material, made private on 2026-11-10 | The same five topics | None of their 111 files is copied; the notes, inputs and generator are new. See [PROVENANCE.md](PROVENANCE.md) |
+
+Checked on 2026-12-09 at 02:13 Taipei time with the GitHub API: this repository has `fork: false` and no license file.
+
+By the same author:
 
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench): an RStudio agent workbench with the ClaudeR connection, compareGroups tables and paired CMAverse mediation.
 - [stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session): a shared Stata runtime for people and agents.
