@@ -11,7 +11,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [使用方式](#usage) · [這不是什麼](#boundaries) · [自我檢查](#check)
+[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [使用方式](#usage) · [這不是什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects)
 
 <img src="assets/hero.svg" alt="示意圖：中介、調節、潛在轉換、mover–stayer LTA 與多組 LTA 五個範例，各標出其 model.inp 路徑" width="900">
 
@@ -35,6 +35,34 @@
 | 多群組 LTA | [群組比較](notes/multiple-group.md) | [已知群組的轉換差異](examples/multiple-group/model.inp) |
 
 [跟著五個採用合成資料的 Mplus 範例](https://www.youtube.com/watch?v=r0wtwrbc3PQ)，從讀取間接效果與交互作用係數，到讀取兩個已知群組的轉換機率。
+
+<a id="features"></a>
+
+## 功能
+
+<p align="center"><img src="assets/features-overview.png" width="100%" alt="圖 1：六格編號的終端畫面。1 generate_synthetic.py 為每個示例產生 1,200 筆資料，Python 檢查通過；2 mediation.out 的 INDIRECT 為 0.257；3 moderation.out 的 XW 為 0.407；4 LTA 轉換表第 1 列第 2 欄為 0.262；5 變動群的轉換為 0.432；6 同一轉換在第 0 組為 0.232、第 1 組為 0.455"></p>
+<p align="center">圖 1. 五個示例，以及每個示例該讀的那一行輸出（取自<a href="https://www.youtube.com/watch?v=r0wtwrbc3PQ">示範影片</a>畫面）</p>
+
+畫面只經裁切、縮放與標框，圖內文字為英文。第 1 格是 Python 生成與檢查；第 2–6 格摘自 2026-12-01 在 Windows 上以 Mplus 9 執行的一次批次輸出，資料由 `scripts/generate_synthetic.py` 產生。資料為合成，每個數值都只來自那一次執行；輸出不在本倉庫中。影片使用提交 `ca2958e`，`examples/`、`notes/` 與 `scripts/` 在 `main` 上沒有改動；批次輸入與 `examples/*/model.inp` 只差 `DATA: FILE` 的檔名。
+
+1. **產生資料。** `scripts/generate_synthetic.py` 以種子 20261110 加上各主題的位移，為每個示例產生 1,200 筆資料。`scripts/validate_examples.py` 產生兩次並比對一致，輸出 `PASS`。
+2. **中介分析。** 輸入檔定義 `indirect = a*b`。讀 New/Additional Parameters 下的 `INDIRECT` 一列；這次估計為 0.257。
+3. **調節分析。** 輸入檔定義乘積項 `xw = x*w`。讀 `Y ON` 下的 `XW` 一列；這次估計為 0.407。
+4. **潛在轉換分析。** 轉換表的列是第一期類別，欄是第二期類別。第 1 列第 2 欄是從類別 1 轉到類別 2 的機率；這次估計為 0.262。
+5. **Mover–Stayer LTA。** 輸入檔把穩定群（`ms#2`）的轉換固定，使其留在原類別。第一期在類別 1 的變動群（`MS = 1`）轉到類別 2 的估計機率為 0.432。
+6. **多群組 LTA。** `KNOWNCLASS` 設定兩個觀察到的群組。同一轉換在第 0 組為 0.232，在第 1 組為 0.455；組間差異仍需正式檢定。
+
+<a id="architecture"></a>
+
+## 架構
+
+<p align="center"><a href="assets/architecture.svg"><img src="assets/architecture.png" width="100%" alt="圖 2：倉庫內，1 generate_synthetic.py 寫出 3 synthetic.dat；2 validate_examples.py 呼叫生成程式並檢查 4 五份 model.inp；另有 5 筆記與 6 VALIDATION.md、PROVENANCE.md。倉庫外，7 你自己授權的 Mplus 讀取 model.inp 與 synthetic.dat，寫出 8 model.out；筆記連結到 9 Mplus 使用指南"></a></p>
+<p align="center">圖 2. 倉庫內外各自執行的部分（main 3cb32e3，圖內文字為英文）</p>
+
+實線表示執行程式或寫入檔案，虛線表示讀取；編號與方框對應。
+
+- **倉庫內（1–6）。** 生成程式只用亂數，寫出各示例的 `synthetic.dat` 與 `examples/synthetic-manifest.json`（1、3），兩者都被 Git 忽略。離線檢查在暫存資料夾呼叫生成程式兩次，檢查列數、欄數、有限數值與 0/1 編碼，確認每份 `model.inp` 讀取 `synthetic.dat`，並檢查本地 Markdown 連結（2、4）；它回報 `"mplus_estimation": "NOT_RUN"`。筆記說明每個問題該讀哪一行輸出（5）；`VALIDATION.md` 與 `PROVENANCE.md` 記錄已檢查與未檢查的項目，以及材料來源（6）。
+- **倉庫外（7–9）。** 在示例資料夾以你自己授權的 Mplus 執行 `mplus model.inp`；LTA 示例需要混合模型功能（7）。Mplus 在輸入檔旁寫出 `model.out`，Git 會忽略 `*.out`、`*.gh5` 與 `*.log`（8）。筆記連結到 Mplus 使用指南的相應章節（9）。
 
 <a id="usage"></a>
 
@@ -72,7 +100,7 @@ mplus model.inp
 
 ## 自我檢查
 
-`scripts/validate_examples.py` 會輸出一段 JSON 摘要。2026-12-05 的結果如下：
+`scripts/validate_examples.py` 會輸出一段 JSON 摘要。2026-12-09 加入圖片後的結果如下：
 
 ```json
 {
@@ -80,7 +108,7 @@ mplus model.inp
   "synthetic_examples": 5,
   "rows_each": 1200,
   "deterministic": true,
-  "local_links_checked": 33,
+  "local_links_checked": 35,
   "mplus_estimation": "NOT_RUN"
 }
 ```
@@ -95,7 +123,24 @@ mplus model.inp
 
 指令與模型規格以 [Mplus 官方使用指南](https://www.statmodel.com/ugexcerpts.shtml)為準。各篇筆記連結到相應的官方章節。本專案與 Mplus 作者及產品無隸屬關係。
 
+<a id="related-projects"></a>
+
 ## 相關專案
+
+本倉庫不是 GitHub fork，不含第三方程式碼，也沒有其他 GitHub 專案提供這裡使用的程式碼、資料或設計。示例依賴不在 GitHub 上的 Mplus 及其文件。
+
+<p align="center"><a href="assets/related-projects.svg"><img src="assets/related-projects.png" width="100%" alt="圖 3：mplus-methods-notes 需要 Mplus 才能估計示例，以 Mplus 使用指南作為指令的依據，並重新整理同作者五個私有原始倉庫的主題而不複製檔案；同作者另外三個研究工具與本倉庫沒有共用程式碼"></a></p>
+<p align="center">圖 3. Mplus、其文件與同作者的其他專案（核查於 2026-12-09，圖內文字為英文）</p>
+
+| 專案 | 關係 | 相同之處 | 不同之處 |
+| --- | --- | --- | --- |
+| Mplus（Muthén & Muthén） | 必需的程式，另行授權；不隨附，也無隸屬關係 | 五份 `model.inp` 都是 Mplus 輸入檔；圖 1 的估計值來自 Mplus 9 | 本倉庫不附 Mplus 程式，也不附輸出檔；Python 檢查不會啟動 Mplus |
+| [Mplus 使用指南](https://www.statmodel.com/ugexcerpts.shtml) | 指令語意的依據 | 筆記連結到第 3 章與第 8 章，包括範例 8.13–8.15 | 不重新散布其範例檔；這裡的示例使用虛構變數與參數 |
+| 五個原始倉庫（私有） | 同作者較早的材料，2026-11-10 轉為私有 | 同樣的五個主題 | 111 個原檔都沒有複製；筆記、輸入檔與生成程式均為新編。見 [PROVENANCE.md](PROVENANCE.md) |
+
+臺北時間 2026-12-09 02:13 以 GitHub API 核查：本倉庫 `fork: false`，沒有授權檔案。
+
+同作者的專案：
 
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench)：RStudio 智慧代理工作臺，含 ClaudeR 連線、compareGroups 表格與成對 CMAverse 中介分析。
 - [stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session)：人與代理共用的 Stata 執行環境。

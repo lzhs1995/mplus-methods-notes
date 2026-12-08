@@ -1,0 +1,24 @@
+Mplus Methods Notes
+Copyright (c) 2026 Ruipeng LU
+
+No license file is included yet, and no redistribution license is granted;
+see PROVENANCE.md.
+
+This repository contains no third-party code. Mplus is a commercial program
+of Muthén & Muthén, licensed separately and not included here; this
+repository is not affiliated with its authors. The notes link to the Mplus
+User's Guide (https://www.statmodel.com/ugexcerpts.shtml); its example files
+are not redistributed.
+
+The five earlier repositories by the same author are kept private. None of
+their files is copied here.
+
+README images:
+
+- assets/features-overview.png: six frames of the demo video
+  (https://www.youtube.com/watch?v=r0wtwrbc3PQ), only cropped, scaled and
+  marked. Panel 1 shows the Python generator and check; panels 2-6 show lines
+  from the Mplus 9 output of one batch run on 2026-12-01 with synthetic data.
+- assets/architecture.svg/.png and assets/related-projects.svg/.png: drawn
+  for this README from the repository's files.
+- assets/logo.svg and assets/hero.svg: existing images of this repository.
