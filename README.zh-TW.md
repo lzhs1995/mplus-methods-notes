@@ -11,7 +11,7 @@
 
 [English](README.md) · 繁體中文
 
-[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [使用方式](#usage) · [這不是什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects)
+[觀看示範](#demo) · [功能](#features) · [架構](#architecture) · [使用方式](#usage) · [這不是什麼](#boundaries) · [自我檢查](#check) · [相關專案](#related-projects) · [更新紀錄](#更新紀錄) · [引用](#引用) · [Star 歷史](#star-歷史)
 
 <img src="assets/hero.svg" alt="示意圖：中介、調節、潛在轉換、mover–stayer LTA 與多組 LTA 五個範例，各標出其 model.inp 路徑" width="900">
 
@@ -123,6 +123,16 @@ mplus model.inp
 
 指令與模型規格以 [Mplus 官方使用指南](https://www.statmodel.com/ugexcerpts.shtml)為準。各篇筆記連結到相應的官方章節。本專案與 Mplus 作者及產品無隸屬關係。
 
+## 更新紀錄
+
+| 日期 | 改動 | 合併 PR |
+| --- | --- | --- |
+| 2026-12-09 | 新增功能、架構與相關專案章節。 | [#3](https://github.com/lzhs1995/mplus-methods-notes/pull/3) |
+| 2026-12-06 | 新增首頁並記錄 2026-12-01 示範批次。 | [#2](https://github.com/lzhs1995/mplus-methods-notes/pull/2) |
+| 2026-12-05 | 在兩份 README 新增 Mplus 操作導覽。 | [#1](https://github.com/lzhs1995/mplus-methods-notes/pull/1) |
+
+目前尚無標記版本。完整紀錄見 [CHANGELOG.md](CHANGELOG.md) 與[已合併的 PR](https://github.com/lzhs1995/mplus-methods-notes/pulls?q=is%3Apr+is%3Amerged)。
+
 <a id="related-projects"></a>
 
 ## 相關專案
@@ -145,5 +155,27 @@ mplus model.inp
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench)：RStudio 智慧代理工作臺，含 ClaudeR 連線、compareGroups 表格與成對 CMAverse 中介分析。
 - [stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session)：人與代理共用的 Stata 執行環境。
 - [thesis-refiner](https://github.com/lzhs1995/thesis-refiner)：以證據追溯精煉論文，用 NotebookLM 審閱凍結 PDF 並在本地核驗。
+
+## 引用
+
+如果 Mplus Methods Notes 對已發表的研究有幫助，請引用：
+
+```text
+Lu, R. Mplus Methods Notes [Computer software]. https://github.com/lzhs1995/mplus-methods-notes
+```
+
+```bibtex
+@software{Lu_Mplus_Methods_Notes,
+author = {Lu, Ruipeng},
+title = {{Mplus Methods Notes}},
+url = {https://github.com/lzhs1995/mplus-methods-notes}
+}
+```
+
+GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff](CITATION.cff) 給出相同的 APA 與 BibTeX 條目。
+
+## Star 歷史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/mplus-methods-notes&type=Date)](https://star-history.com/#lzhs1995/mplus-methods-notes&Date)
 
 尚未附授權檔案，見 [PROVENANCE.md](PROVENANCE.md)。

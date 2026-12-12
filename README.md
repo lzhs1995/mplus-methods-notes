@@ -11,7 +11,7 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Run the examples](#run-the-examples) · [What this is not](#boundaries) · [Check](#check) · [Related projects](#related-projects)
+[Watch the demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Run the examples](#run-the-examples) · [What this is not](#boundaries) · [Check](#check) · [Related projects](#related-projects) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 <img src="assets/hero.svg" alt="Diagram of the five examples: mediation, moderation, latent transitions, mover–stayer LTA and multiple-group LTA, each labelled with its model.inp path" width="900">
 
@@ -117,6 +117,16 @@ The older `Mediation`, `Moderation`, `LTA-report`, `Mover-stayer-LTA`, and `Mult
 
 Use the official [Mplus User's Guide](https://www.statmodel.com/ugexcerpts.shtml) for command semantics and supported model specifications. The guides below link to the relevant official chapters. Mplus is a separate commercial product; this repository is not affiliated with its authors.
 
+## Changelog
+
+| Date | Changes | Pull request |
+| --- | --- | --- |
+| 2026-12-09 | Added Features, Architecture and Related projects documentation to the README. | [#3](https://github.com/lzhs1995/mplus-methods-notes/pull/3) |
+| 2026-12-06 | Added a front page and documented the 2026-12-01 demo batch. | [#2](https://github.com/lzhs1995/mplus-methods-notes/pull/2) |
+| 2026-12-05 | Added the Mplus walkthrough to both READMEs. | [#1](https://github.com/lzhs1995/mplus-methods-notes/pull/1) |
+
+No tagged releases yet. Full history: [CHANGELOG.md](CHANGELOG.md) and [merged pull requests](https://github.com/lzhs1995/mplus-methods-notes/pulls?q=is%3Apr+is%3Amerged).
+
 ## Related projects
 
 This repository is not a GitHub fork and contains no third-party code. No other GitHub project supplies code, data or a design used here. The examples depend on Mplus, which is not on GitHub, and on its documentation.
@@ -137,5 +147,27 @@ By the same author:
 - [clauder-rstudio-workbench](https://github.com/lzhs1995/clauder-rstudio-workbench): an RStudio agent workbench with the ClaudeR connection, compareGroups tables and paired CMAverse mediation.
 - [stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session): a shared Stata runtime for people and agents.
 - [thesis-refiner](https://github.com/lzhs1995/thesis-refiner): evidence-traced thesis refinement, with NotebookLM review of a frozen PDF and local verification.
+
+## Citation
+
+If Mplus Methods Notes contributes to published work, please cite it:
+
+```text
+Lu, R. Mplus Methods Notes [Computer software]. https://github.com/lzhs1995/mplus-methods-notes
+```
+
+```bibtex
+@software{Lu_Mplus_Methods_Notes,
+author = {Lu, Ruipeng},
+title = {{Mplus Methods Notes}},
+url = {https://github.com/lzhs1995/mplus-methods-notes}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/mplus-methods-notes&type=Date)](https://star-history.com/#lzhs1995/mplus-methods-notes&Date)
 
 No license file is included yet. See [provenance and licensing](PROVENANCE.md).

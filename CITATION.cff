@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Mplus Methods Notes"
+abstract: "Teaching notes and fixed-seed synthetic Mplus examples for mediation, moderation, latent transition analysis, mover–stayer and multiple-group LTA; a learning resource, not a replication package."
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: "盧瑞鵬"
+    affiliation: "Renmin University of China"
+repository-code: "https://github.com/lzhs1995/mplus-methods-notes"
+url: "https://github.com/lzhs1995/mplus-methods-notes"
+keywords:
+  - Mplus
+  - latent transition analysis
+  - synthetic data
+
